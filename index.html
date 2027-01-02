@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Market Conditions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{background:#121211;color:#c3c2b7}#mc-boot{font:16px -apple-system,system-ui,sans-serif;padding:28px 20px}</style>
+<div id="mc-boot">Loading Market Conditions…</div>
+<script>
+/* Tiny entry page: the dashboard itself is page.html beside it (rebuilt and republished on a schedule).
+   Kept small so a republish from a new conversation only has to read this file. */
+(async()=>{const box=document.getElementById('mc-boot');
+ try{const r=await fetch('page.html',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=new DOMParser().parseFromString(await r.text(),'text/html');
+  d.head.querySelectorAll('style').forEach(s=>document.head.appendChild(document.importNode(s,true)));
+  const code=[];d.body.querySelectorAll('script').forEach(s=>{code.push(s.textContent);s.remove();});
+  box.remove();[...d.body.childNodes].forEach(n=>document.body.appendChild(document.importNode(n,true)));
+  for(const t of code){const s=document.createElement('script');s.textContent=t;document.body.appendChild(s);}
+ }catch(e){box.textContent='Could not load the dashboard: '+e.message;}})();
+</script>
